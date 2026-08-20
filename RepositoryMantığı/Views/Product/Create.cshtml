@@ -1,0 +1,228 @@
+﻿@model RepositoryMantığı.Models.Product
+
+@{
+    ViewData["Title"] = "Yeni Ürün";
+}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-10">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-header bg-success text-white p-4">
+
+                <h3 class="mb-0">
+
+                    <i class="bi bi-box-seam"></i>
+
+                    Yeni Ürün Ekle
+
+                </h3>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <form asp-action="Create">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Ürün Adı
+
+                            </label>
+
+                            <input asp-for="ProductName"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Kategori
+
+                            </label>
+
+                            <select asp-for="CategoryId"
+                                    asp-items="ViewBag.Categories"
+                                    class="form-select">
+
+                                <option value="">Kategori Seçiniz</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Tedarikçi
+
+                            </label>
+
+                            <select asp-for="SupplierId"
+                                    asp-items="ViewBag.Suppliers"
+                                    class="form-select">
+
+                                <option value="">Tedarikçi Seçiniz</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Fiyat
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+
+                                    ₺
+
+                                </span>
+
+                                <input asp-for="UnitPrice"
+                                       class="form-control" />
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Birim
+
+                            </label>
+
+                            <input asp-for="QuantityPerUnit"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Stok
+
+                            </label>
+
+                            <input asp-for="UnitsInStock"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Siparişte
+
+                            </label>
+
+                            <input asp-for="UnitsOnOrder"
+                                   class="form-control" />
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Yeniden Sipariş Seviyesi
+
+                            </label>
+
+                            <input asp-for="ReorderLevel"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="col-md-6 mt-5">
+
+                            <div class="form-check form-switch fs-5">
+
+                                <input asp-for="Discontinued"
+                                       class="form-check-input" />
+
+                                <label asp-for="Discontinued"
+                                       class="form-check-label">
+
+                                    Satıştan Kaldırıldı
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <div class="text-end">
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+
+                            <i class="bi bi-arrow-left"></i>
+
+                            Geri
+
+                        </a>
+
+                        <button class="btn btn-success">
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Kaydet
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+
+    }
+
+}

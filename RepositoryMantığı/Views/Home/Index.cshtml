@@ -1,0 +1,774 @@
+﻿@* Düzenlenmiş Home/Index.cshtml
+Not: Bu dosya örnek iskelettir. Mevcut kartlarınızı aşağıdaki sıraya göre yerleştirin:
+
+1. Üst: İstatistik kartları
+2. Sol: Bar Chart   | Sağ: Pie Chart
+3. Sol: Son Ürünler | Sağ: Kritik Stok
+4. Sol: Son Siparişler | Sağ: Yönetici
+5. Sol: En Çok Stoğu Olan Ürün | Sağ: Stok Özeti
+
+Mevcut kart içeriklerinizi bu düzene taşıyın.
+*@
+
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+
+    <!-- İstatistik Kartları -->
+    <div class="row g-4">
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">Toplam Müşteri</small>
+                        <h2 class="fw-bold text-primary">@ViewBag.CustomerCount</h2>
+                    </div>
+                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">Toplam Sipariş</small>
+                        <h2 class="fw-bold text-success">@ViewBag.OrderCount</h2>
+                    </div>
+                    <i class="bi bi-bag-check-fill fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">Toplam Ürün</small>
+                        <h2 class="fw-bold text-warning">@ViewBag.ProductCount</h2>
+                    </div>
+                    <i class="bi bi-box-seam-fill fs-1 text-warning"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">Toplam Kategori</small>
+                        <h2 class="fw-bold text-danger">@ViewBag.CategoryCount</h2>
+                    </div>
+                    <i class="bi bi-grid-fill fs-1 text-danger"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">Kritik Stok</small>
+                        <h2 class="fw-bold text-danger">@ViewBag.CriticalStockCount</h2>
+                    </div>
+                    <i class="bi bi-exclamation-triangle-fill fs-1 text-danger"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">Ortalama Fiyat</small>
+                        <h2 class="fw-bold text-info">₺@ViewBag.AveragePrice</h2>
+                    </div>
+                    <i class="bi bi-cash-stack fs-1 text-info"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">Toplam Stok</small>
+                        <h2 class="fw-bold text-secondary">@ViewBag.TotalStock</h2>
+                    </div>
+                    <i class="bi bi-boxes fs-1 text-secondary"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card shadow border-0 rounded-4 h-100">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted">Stok Değeri</small>
+                        <h2 class="fw-bold text-success">₺@ViewBag.TotalStockValue</h2>
+                    </div>
+                    <i class="bi bi-currency-dollar fs-1 text-success"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- Mevcut 8 kartınız -->
+    <div class="row mt-4">
+
+        <div class="col-12">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white fw-bold">
+
+                    <i class="bi bi-lightning-charge-fill"></i>
+
+                    Hızlı İşlemler
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row g-4">
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <a asp-controller="Customer"
+                               asp-action="Create"
+                               class="text-decoration-none">
+
+                                <div class="card border-0 shadow-sm text-center h-100">
+
+                                    <div class="card-body">
+
+                                        <i class="bi bi-person-plus-fill display-4 text-primary"></i>
+
+                                        <h5 class="mt-3 fw-bold">
+
+                                            Yeni Müşteri
+
+                                        </h5>
+
+                                        <small class="text-muted">
+
+                                            Yeni müşteri kaydı oluştur.
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <a asp-controller="Product"
+                               asp-action="Create"
+                               class="text-decoration-none">
+
+                                <div class="card border-0 shadow-sm text-center h-100">
+
+                                    <div class="card-body">
+
+                                        <i class="bi bi-box-seam display-4 text-success"></i>
+
+                                        <h5 class="mt-3 fw-bold">
+
+                                            Yeni Ürün
+
+                                        </h5>
+
+                                        <small class="text-muted">
+
+                                            Ürün ekleme ekranı.
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <a asp-controller="Order"
+                               asp-action="Create"
+                               class="text-decoration-none">
+
+                                <div class="card border-0 shadow-sm text-center h-100">
+
+                                    <div class="card-body">
+
+                                        <i class="bi bi-cart-plus display-4 text-warning"></i>
+
+                                        <h5 class="mt-3 fw-bold">
+
+                                            Yeni Sipariş
+
+                                        </h5>
+
+                                        <small class="text-muted">
+
+                                            Sipariş oluştur.
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+
+
+                        <div class="col-lg-3 col-md-6">
+
+                            <a asp-controller="Supplier"
+                               asp-action="Create"
+                               class="text-decoration-none">
+
+                                <div class="card border-0 shadow-sm text-center h-100">
+
+                                    <div class="card-body">
+
+                                        <i class="bi bi-truck display-4 text-info"></i>
+
+                                        <h5 class="mt-3 fw-bold">
+
+                                            Yeni Tedarikçi
+
+                                        </h5>
+
+                                        <small class="text-muted">
+
+                                            Tedarikçi ekle.
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Grafikler -->
+    <div class="row mt-4">
+        <div class="col-lg-6">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header bg-white fw-bold">📊 Genel İstatistikler</div>
+                <div class="card-body">
+                    <canvas id="myChart" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header bg-info text-white fw-bold">🥧 Kategori Dağılımı</div>
+                <div class="card-body">
+                    <canvas id="pieChart" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Son Ürünler / Kritik Stok -->
+    <div class="row mt-4">
+
+        <!-- Son Eklenen Ürünler -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-header bg-primary text-white fw-bold">
+
+                    <i class="bi bi-clock-history"></i>
+
+                    Son Eklenen Ürünler
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <table class="table table-hover mb-0">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Ürün</th>
+
+                                <th>Fiyat</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in ViewBag.LastProducts)
+                            {
+                                <tr>
+
+                                    <td>@item.ProductId</td>
+
+                                    <td>@item.ProductName</td>
+
+                                    <td>
+
+                                        <span class="badge bg-success">
+
+                                            ₺@item.UnitPrice
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Kritik Stok -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-header bg-danger text-white fw-bold">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                    Kritik Stok
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <table class="table table-sm table-hover mb-0">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Ürün</th>
+
+                                <th>Stok</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in ViewBag.CriticalStock)
+                            {
+                                <tr>
+
+                                    <td>@item.ProductName</td>
+
+                                    <td>
+
+                                        <span class="badge bg-danger">
+
+                                            @item.UnitsInStock
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Son Siparişler / Yönetici -->
+    <div class="row mt-4">
+
+        <!-- Son Siparişler -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-header bg-success text-white fw-bold">
+
+                    <i class="bi bi-cart-check-fill"></i>
+
+                    Son Siparişler
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <table class="table table-hover mb-0">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Sipariş No</th>
+
+                                <th>Müşteri</th>
+
+                                <th>Tarih</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in ViewBag.LastOrders)
+                            {
+                                <tr>
+
+                                    <td>#@item.OrderId</td>
+
+                                    <td>@item.CustomerId</td>
+
+                                    <td>@item.OrderDate?.ToShortDateString()</td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Yönetici -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-header bg-dark text-white fw-bold">
+
+                    <i class="bi bi-person-circle"></i>
+
+                    Kullanıcı Bilgileri
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-person-circle display-1 text-primary"></i>
+
+                    <h4 class="mt-3">
+
+                        @Context.Session.GetString("Username")
+
+                    </h4>
+
+                    <span class="badge bg-primary">
+
+                        @Context.Session.GetString("Role")
+
+                    </span>
+
+                    <hr />
+
+                    <p class="text-muted">
+
+                        Northwind ERP Yönetim Paneli
+
+                    </p>
+
+                    <a asp-controller="Login"
+                       asp-action="Logout"
+                       class="btn btn-danger w-100">
+
+                        <i class="bi bi-box-arrow-right"></i>
+
+                        Güvenli Çıkış
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- En Çok Stok / Stok Özeti -->
+    <div class="row mt-4">
+
+        <!-- En Çok Stoğu Olan Ürün -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-header bg-warning text-dark fw-bold">
+
+                    <i class="bi bi-trophy-fill"></i>
+
+                    En Çok Stoğu Olan Ürün
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <h2 class="fw-bold mt-3">
+
+                        @ViewBag.MostStockProduct.ProductName
+
+                    </h2>
+
+                    <h1 class="display-3 text-success">
+
+                        @ViewBag.MostStockProduct.UnitsInStock
+
+                    </h1>
+
+                    <p class="text-muted">
+
+                        Adet Stok
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Stok Özeti -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-header bg-success text-white fw-bold">
+
+                    <i class="bi bi-cash-stack"></i>
+
+                    Stok Özeti
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+
+                        <h4>Toplam Stok</h4>
+
+                        <h2 class="text-primary fw-bold">
+
+                            @ViewBag.TotalStock
+
+                        </h2>
+
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+
+                        <h4>Toplam Stok Değeri</h4>
+
+                        <h2 class="text-success fw-bold">
+
+                            ₺@ViewBag.TotalStockValue
+
+                        </h2>
+
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+
+                        <h4>Ortalama Ürün Fiyatı</h4>
+
+                        <h2 class="text-info fw-bold">
+
+                            ₺@ViewBag.AveragePrice
+
+                        </h2>
+
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+
+                        <h4>Kritik Stok</h4>
+
+                        <h2 class="text-danger fw-bold">
+
+                            @ViewBag.CriticalStockCount
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+   
+@section Scripts {
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        // Bar Chart
+
+        const ctx = document.getElementById('myChart');
+
+        new Chart(ctx, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: ['Müşteri', 'Sipariş', 'Ürün', 'Kategori'],
+
+                datasets: [{
+
+                    label: 'Kayıt Sayıları',
+
+                    data: [
+
+                        @ViewBag.CustomerCount,
+
+                        @ViewBag.OrderCount,
+
+                        @ViewBag.ProductCount,
+
+                        @ViewBag.CategoryCount
+
+                    ],
+
+                    backgroundColor: [
+
+                        '#0d6efd',
+
+                        '#198754',
+
+                        '#ffc107',
+
+                        '#dc3545'
+
+                    ]
+
+                }]
+
+            }
+
+        });
+
+
+        // Pie Chart
+
+        const pieCtx = document.getElementById('pieChart');
+
+        const categoryData = @Html.Raw(JsonSerializer.Serialize(ViewBag.CategoryChart));
+
+        new Chart(pieCtx, {
+
+            type: 'pie',
+
+            data: {
+
+                labels: categoryData.map(x => x.Category),
+
+                datasets: [{
+
+                    data: categoryData.map(x => x.Count),
+
+                    backgroundColor: [
+
+                        '#0d6efd',
+
+                        '#198754',
+
+                        '#ffc107',
+
+                        '#dc3545',
+
+                        '#6610f2',
+
+                        '#20c997',
+
+                        '#fd7e14',
+
+                        '#6c757d'
+
+                    ]
+
+                }]
+
+            }
+
+        });
+
+    </script>
+
+}

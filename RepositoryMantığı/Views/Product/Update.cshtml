@@ -1,0 +1,59 @@
+﻿@model RepositoryMantığı.Models.Product
+
+@{
+    ViewData["Title"] = "Ürün Güncelle";
+}
+
+<h2>Ürün Güncelle</h2>
+
+<form asp-action="Update" method="post">
+
+    <input type="hidden" asp-for="ProductId" />
+
+    <div class="mb-3">
+        <label>Ürün Adı</label>
+        <input asp-for="ProductName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Kategori</label>
+        <select asp-for="CategoryId"
+                asp-items="ViewBag.Categories"
+                class="form-select">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Tedarikçi</label>
+        <select asp-for="SupplierId"
+                asp-items="ViewBag.Suppliers"
+                class="form-select">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Fiyat</label>
+        <input asp-for="UnitPrice" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Stok</label>
+        <input asp-for="UnitsInStock" class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Discontinued" class="form-check-input" />
+        <label class="form-check-label">
+            Pasif Ürün
+        </label>
+    </div>
+
+    <button class="btn btn-warning">
+        Güncelle
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        İptal
+    </a>
+
+</form>

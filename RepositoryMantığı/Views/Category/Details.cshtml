@@ -1,0 +1,53 @@
+﻿@model RepositoryMantığı.Models.Category
+
+@{
+    ViewData["Title"] = "Kategori Detay";
+}
+
+
+<div class="card shadow border-0 rounded-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h3 class="mb-0">
+
+            <i class="bi bi-tags-fill"></i>
+
+            Kategori Detayı
+
+        </h3>
+
+    </div>
+
+
+    <div class="card-body">
+
+
+        <p>
+            <strong>Kategori ID:</strong>
+            @Model.CategoryId
+        </p>
+
+
+        <p>
+            <strong>Kategori Adı:</strong>
+            @Model.CategoryName
+        </p>
+
+
+        <p>
+            <strong>Açıklama:</strong>
+            @Model.Description
+        </p>
+
+
+        <a asp-action="Index" class="btn btn-secondary">
+
+            Listeye Dön
+
+        </a>
+
+
+    </div>
+
+</div>

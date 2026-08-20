@@ -1,0 +1,312 @@
+﻿@model IEnumerable<RepositoryMantığı.Models.Product>
+
+@{
+    ViewData["Title"] = "Ürünler";
+}
+
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        @TempData["Success"]
+
+        <button class="btn-close" data-bs-dismiss="alert"></button>
+
+    </div>
+}
+
+
+
+<div class="card shadow border-0 rounded-4">
+
+
+    <div class="card-header bg-white p-4">
+
+
+        <div class="row align-items-center">
+
+
+            <div class="col-md-6">
+
+                <h3 class="fw-bold mb-0">
+
+                    <i class="bi bi-box-seam-fill text-success"></i>
+
+                    Ürün Yönetimi
+
+                </h3>
+
+            </div>
+
+
+
+            @if (User.IsInRole("Admin"))
+            {
+
+                <div class="col-md-6 text-end">
+
+                    <a asp-action="Create"
+                       class="btn btn-success">
+
+                        <i class="bi bi-plus-circle-fill"></i>
+
+                        Yeni Ürün
+
+                    </a>
+
+                </div>
+
+            }
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <div class="card-body">
+
+
+
+        <form method="get">
+
+
+            <div class="input-group mb-4">
+
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-search"></i>
+
+                </span>
+
+
+                <input type="text"
+                       class="form-control"
+                       name="search"
+                       placeholder="Ürün adı ara..." />
+
+
+                <button class="btn btn-dark">
+
+                    Ara
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+
+
+        <div class="table-responsive">
+
+
+
+            <table class="table table-hover align-middle">
+
+
+
+                <thead class="table-dark">
+
+
+                    <tr>
+
+
+                        <th>ID</th>
+
+                        <th>Ürün</th>
+
+                        <th>Kategori</th>
+
+                        <th>Tedarikçi</th>
+
+                        <th>Fiyat</th>
+
+                        <th>Stok</th>
+
+                        <th width="240">
+                            İşlemler
+                        </th>
+
+
+                    </tr>
+
+
+                </thead>
+
+
+
+
+                <tbody>
+
+
+
+                    @foreach (var item in Model)
+                    {
+
+
+                        <tr>
+
+
+                            <td>
+                                @item.ProductId
+                            </td>
+
+
+
+                            <td>
+
+                                <strong>
+                                    @item.ProductName
+                                </strong>
+
+                            </td>
+
+
+
+
+                            <td>
+                                @item.Category?.CategoryName
+                            </td>
+
+
+
+
+                            <td>
+                                @item.Supplier?.CompanyName
+                            </td>
+
+
+
+
+                            <td>
+
+
+                                <span class="badge bg-success fs-6">
+
+                                    @item.UnitPrice ₺
+
+                                </span>
+
+
+                            </td>
+
+
+
+
+                            <td>
+
+
+                                @if (item.UnitsInStock < 10)
+                                {
+
+                                    <span class="badge bg-danger">
+
+                                        @item.UnitsInStock
+
+                                    </span>
+
+                                }
+                                else
+                                {
+
+                                    <span class="badge bg-primary">
+
+                                        @item.UnitsInStock
+
+                                    </span>
+
+                                }
+
+
+                            </td>
+
+
+
+
+
+                            <td>
+
+
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.ProductId"
+                                   class="btn btn-info btn-sm">
+
+                                    <i class="bi bi-eye-fill"></i>
+
+                                </a>
+
+
+
+
+
+                                @if (User.IsInRole("Admin"))
+                                {
+
+
+                                    <a asp-action="Update"
+                                       asp-route-id="@item.ProductId"
+                                       class="btn btn-warning btn-sm">
+
+                                        <i class="bi bi-pencil-square"></i>
+
+                                    </a>
+
+
+
+
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.ProductId"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Ürün silinsin mi?')">
+
+                                        <i class="bi bi-trash-fill"></i>
+
+                                    </a>
+
+
+                                }
+
+
+
+                            </td>
+
+
+
+                        </tr>
+
+
+
+                    }
+
+
+
+                </tbody>
+
+
+
+            </table>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+</div>

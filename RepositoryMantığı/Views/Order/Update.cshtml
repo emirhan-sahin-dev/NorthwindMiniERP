@@ -1,0 +1,56 @@
+﻿@model RepositoryMantığı.Models.Order
+
+@{
+    ViewData["Title"] = "Sipariş Güncelle";
+}
+
+<h2>Sipariş Güncelle</h2>
+
+<form asp-action="Update" method="post">
+
+    <input type="hidden" asp-for="OrderId" />
+
+    <div class="mb-3">
+        <label>Müşteri Kodu</label>
+        <input asp-for="CustomerId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Çalışan No</label>
+        <input asp-for="EmployeeId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Sipariş Tarihi</label>
+        <input asp-for="OrderDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Kargo Ücreti</label>
+        <input asp-for="Freight" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Alıcı Adı</label>
+        <input asp-for="ShipName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Şehir</label>
+        <input asp-for="ShipCity" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Ülke</label>
+        <input asp-for="ShipCountry" class="form-control" />
+    </div>
+
+    <button class="btn btn-warning">
+        Güncelle
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        İptal
+    </a>
+
+</form>

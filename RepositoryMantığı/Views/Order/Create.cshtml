@@ -1,0 +1,114 @@
+﻿@model RepositoryMantığı.Models.Order
+
+@{
+    ViewData["Title"] = "Sipariş Ekle";
+}
+
+<h2>Yeni Sipariş Ekle</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="CustomerId" class="form-label">Müşteri</label>
+        <select asp-for="CustomerId"
+                asp-items="ViewBag.Customers"
+                class="form-select">
+            <option value="">Müşteri Seçiniz</option>
+        </select>
+        <span asp-validation-for="CustomerId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EmployeeId" class="form-label">Çalışan</label>
+        <select asp-for="EmployeeId"
+                asp-items="ViewBag.Employees"
+                class="form-select">
+            <option value="">Çalışan Seçiniz</option>
+        </select>
+        <span asp-validation-for="EmployeeId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="OrderDate" class="form-label">Sipariş Tarihi</label>
+        <input asp-for="OrderDate" type="date" class="form-control" />
+        <span asp-validation-for="OrderDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Freight" class="form-label">Kargo Tipi</label>
+
+        <select asp-for="Freight"
+                asp-items="ViewBag.Freights"
+                class="form-select">
+            <option value="">Kargo Seçiniz</option>
+        </select>
+
+        <span asp-validation-for="Freight" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ShipName" class="form-label">Alıcı Adı</label>
+        <input asp-for="ShipName" class="form-control" />
+        <span asp-validation-for="ShipName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ShipCity" class="form-label">Şehir</label>
+        <input asp-for="ShipCity" class="form-control" />
+        <span asp-validation-for="ShipCity" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ShipCountry" class="form-label">Ülke</label>
+        <input asp-for="ShipCountry" class="form-control" />
+        <span asp-validation-for="ShipCountry" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Kaydet
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Vazgeç
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+
+            $("#CustomerId").on("change", function () {
+
+                var id = $(this).val();
+
+                if (id === "")
+                    return;
+
+                $.ajax({
+                    url: '@Url.Action("GetCustomerInfo", "Order")',
+                    type: "GET",
+                    data: { id: id },
+                    success: function (data) {
+
+                        if (data != null) {
+                            $("#ShipName").val(data.shipName);
+                            $("#ShipCity").val(data.shipCity);
+                            $("#ShipCountry").val(data.shipCountry);
+                        }
+
+                    },
+                    error: function (xhr) {
+                        console.log(xhr);
+                        alert("Müşteri bilgileri alınamadı.");
+                    }
+                });
+
+            });
+
+        });
+    </script>
+}

@@ -1,0 +1,173 @@
+﻿@model IEnumerable<RepositoryMantığı.Models.Customer>
+
+@{
+    ViewData["Title"] = "Müşteriler";
+}
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Message"] <button class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card shadow border-0 rounded-4">
+
+    ```
+    <div class="card-header bg-white p-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+                <h3 class="fw-bold mb-0">
+                    <i class="bi bi-people-fill text-primary"></i>
+                    Müşteri Yönetimi
+                </h3>
+            </div>
+
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="col-md-6 text-end">
+
+                    <a asp-action="Create" class="btn btn-primary">
+
+                        <i class="bi bi-plus-circle-fill"></i>
+                        Yeni Müşteri
+
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body">
+
+
+        <form method="get">
+
+            <div class="input-group mb-4">
+
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+
+                <input type="text"
+                       class="form-control"
+                       name="search"
+                       value="@Context.Request.Query["search"]"
+                       placeholder="Firma adı ara..." />
+
+
+                <button class="btn btn-dark">
+                    Ara
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Müşteri ID</th>
+                        <th>Firma</th>
+                        <th>Yetkili</th>
+                        <th>Şehir</th>
+                        <th>Ülke</th>
+                        <th class="text-center" width="180">İşlemler</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+
+                        <tr>
+
+                            <td>@item.CustomerId</td>
+
+
+                            <td>
+                                <strong>@item.CompanyName</strong>
+                            </td>
+
+
+                            <td>@item.ContactName</td>
+
+
+                            <td>@item.City</td>
+
+
+                            <td>@item.Country</td>
+
+
+                            <td class="text-center">
+
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.CustomerId"
+                                   class="btn btn-info btn-sm me-1">
+
+                                    <i class="bi bi-eye-fill"></i>
+
+                                </a>
+
+
+
+                                @if (User.IsInRole("Admin"))
+                                {
+
+                                    <a asp-action="Update"
+                                       asp-route-id="@item.CustomerId"
+                                       class="btn btn-warning btn-sm me-1">
+
+                                        <i class="bi bi-pencil-square"></i>
+
+                                    </a>
+
+
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.CustomerId"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Bu müşteriyi silmek istediğinize emin misiniz?')">
+
+                                        <i class="bi bi-trash-fill"></i>
+
+                                    </a>
+
+                                }
+
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+    ```
+
+</div>

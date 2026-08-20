@@ -1,0 +1,100 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+body {
+    background: #f4f7fe;
+}
+
+.card {
+    border: none;
+    transition: .3s;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(0,0,0,.12);
+    }
+
+.table tbody tr {
+    transition: .2s;
+}
+
+    .table tbody tr:hover {
+        background: #eef4ff;
+    }
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.table-dark {
+    background: #0f172a;
+}
+
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+}
+
+.form-control {
+    border-radius: 12px;
+    min-height: 48px;
+    border: 1px solid #dbe2ef;
+}
+
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 .2rem rgba(37,99,235,.2);
+    }
+
+.card-header {
+    border-radius: 16px 16px 0 0 !important;
+}
+
+label {
+    margin-bottom: 8px;
+}
+
+.form-select {
+    height: 48px;
+    border-radius: 12px;
+}
+
+.input-group-text {
+    border-radius: 12px 0 0 12px;
+    font-weight: bold;
+}
+
+.form-check-input {
+    width: 55px;
+    height: 28px;
+    cursor: pointer;
+}
+.dashboard-card {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 1rem 2rem rgba(0,0,0,.18) !important;
+    }

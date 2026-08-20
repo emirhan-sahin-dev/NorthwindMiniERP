@@ -1,0 +1,27 @@
+﻿@model RepositoryMantığı.Models.Category
+
+<h2>Kategori Güncelle</h2>
+
+<form asp-action="Update" method="post">
+
+    <input asp-for="CategoryId" type="hidden" />
+
+    <div class="mb-3">
+        <label>Kategori Adı</label>
+        <input asp-for="CategoryName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Açıklama</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-warning">
+        Güncelle
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Geri Dön
+    </a>
+
+</form>
